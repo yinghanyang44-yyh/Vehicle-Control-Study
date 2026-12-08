@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "chapters": [
+    {
+      "id": "00",
+      "title": "总体科研架构与学习路线",
+      "depends_on": [],
+      "state": "pending"
+    },
+    {
+      "id": "01",
+      "title": "PHEV动力系统构型与动力学",
+      "depends_on": [
+        "00"
+      ],
+      "state": "pending"
+    },
+    {
+      "id": "02",
+      "title": "14DOF整车动力学",
+      "depends_on": [
+        "00"
+      ],
+      "state": "pending"
+    },
+    {
+      "id": "03",
+      "title": "轮胎与轮土力学",
+      "depends_on": [
+        "02"
+      ],
+      "state": "pending"
+    },
+    {
+      "id": "04",
+      "title": "二维轮地能力估计与TinyMLP",
+      "depends_on": [
+        "03"
+      ],
+      "state": "pending"
+    },
+    {
+      "id": "05",
+      "title": "最优工作滑移率与驱动防滑",
+      "depends_on": [
+        "03",
+        "04"
+      ],
+      "state": "pending"
+    },
+    {
+      "id": "06",
+      "title": "MCQP-C与多动力源联合分配",
+      "depends_on": [
+        "01",
+        "02",
+        "04",
+        "05"
+      ],
+      "state": "pending"
+    },
+    {
+      "id": "07",
+      "title": "DC-TVDS模式选择及动态切换",
+      "depends_on": [
+        "01",
+        "06"
+      ],
+      "state": "pending"
+    },
+    {
+      "id": "08",
+      "title": "DCTG自主脱困与LG/TV控制",
+      "depends_on": [
+        "04",
+        "05",
+        "06",
+        "07"
+      ],
+      "state": "pending"
+    },
+    {
+      "id": "09",
+      "title": "代表性仿真及控制效果分析",
+      "depends_on": [
+        "07",
+        "08"
+      ],
+      "state": "pending"
+    },
+    {
+      "id": "10",
+      "title": "完整数学公式、符号及参数索引",
+      "depends_on": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09"
+      ],
+      "state": "pending"
+    },
+    {
+      "id": "11",
+      "title": "最新有效控制源码及调用关系",
+      "depends_on": [
+        "06",
+        "07",
+        "08",
+        "09"
+      ],
+      "state": "pending"
+    }
+  ]
+}

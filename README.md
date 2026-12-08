@@ -1,2 +1,28 @@
 # Vehicle-Control-Study
-Private, source-pinned vehicle control study atlas for Gemini web
+
+这座私库用于学习车辆动力学、轮地力学与驱动控制。课程从系统建模进入能力估计、分配、模式切换与脱困，最后回到仿真证据、公式和实现。完成源审计后，每章会把推导、例题和实现阅读放在同一条学习路径上。
+
+当前为第一阶段骨架，00–11 章均待源审计。三个源审计由协调员核对固定提交后进入最终整合。当前批准文件数为零，导入验收状态为 **HOLD**。
+
+## 课程目录
+
+| 章节 | 阅读顺序 |
+| --- | --- |
+| [00 总体科研架构与学习路线](00/README.md) | 起点 |
+| [01 PHEV动力系统构型与动力学](01/README.md) | 00 |
+| [02 14DOF整车动力学](02/README.md) | 00 |
+| [03 轮胎与轮土力学](03/README.md) | 02 |
+| [04 二维轮地能力估计与TinyMLP](04/README.md) | 03 |
+| [05 最优工作滑移率与驱动防滑](05/README.md) | 03、04 |
+| [06 MCQP-C与多动力源联合分配](06/README.md) | 01、02、04、05 |
+| [07 DC-TVDS模式选择及动态切换](07/README.md) | 01、06 |
+| [08 DCTG自主脱困与LG/TV控制](08/README.md) | 04、05、06、07 |
+| [09 代表性仿真及控制效果分析](09/README.md) | 07、08 |
+| [10 完整数学公式、符号及参数索引](10/README.md) | 01–09，可随读随查 |
+| [11 最新有效控制源码及调用关系](11/README.md) | 06–09 |
+
+- [Gemini 学习使用指南](GEMINI_GUIDE.md)
+- [来源登记、更新与验收](SOURCE_INDEX.md)
+- [库内固定文件导航](11/generated/README.md)
+
+在仓库根目录运行 `update.cmd` 更新已批准的快照。运行 `update.cmd --check` 核验固定来源和生成差异。运行 `py -3 -B tools/verify_study.py --profile import` 执行本地导入验收。Python 3.10 及以上可直接执行脚本。联网读源另需 GitHub CLI 和相应仓库的读权限。
