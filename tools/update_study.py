@@ -1,6 +1,8 @@
 """Refresh approved GitHub files or report explicit upstream candidates."""
 
 import argparse
+import json
+from concurrent.futures import ThreadPoolExecutor
 import shutil
 import sys
 
@@ -8,10 +10,10 @@ import sys
 sys.dont_write_bytecode = True
 
 from github_source import GitHub
-from study_bundle import build_bundle, diff_bundle, verify_previous
+from study_bundle import build_bundle, diff_bundle, payload_path, render_excerpt, verify_previous
 from study_policy import (
     APPROVALS, GEN, MAX_BYTES, ROOT, SOURCES, TRANSACTION, StudyError,
-    load_pins, local_kind, read_text, require, scan,
+    load_pins, local_kind, require, scan,
 )
 from verify_study import verify_files
 
@@ -21,15 +23,56 @@ def current_pins(files):
     return load_pins(files[APPROVALS])
 
 
-def rebuild(pins, client, base_bytes):
-    remaining = MAX_BYTES - base_bytes
+def rebuild(pins, client, base):
+    remaining = MAX_BYTES - sum(map(len, base.values()))
     contents = {}
+    archive_indexes = {}
+    direct_pins = []
     for pin in pins:
-        data = client.blob(pin["source"], pin["commit"], pin["path"], remaining)
-        read_text(data, pin["target"])
-        contents[pin["target"]] = data
-        remaining -= len(data)
+        if "archive" not in pin:
+            direct_pins.append(pin)
+            continue
+        path = payload_path(pin)
+        require(path in base, f"approved retained file is missing: {path}")
+        check_archive_member(pin, client, archive_indexes)
+        contents[pin["target"]] = base[path]
+
+    def locate(pin):
+        entry = client.entry(pin["source"], pin["commit"], pin["path"])
+        require(entry is not None, f"approved source file missing: {pin['target']}")
+        return entry
+
+    def download(request):
+        pin, entry = request
+        data = client.read_entry(pin["source"], entry)
+        return render_excerpt(data, pin["excerpt"]) if "excerpt" in pin else data
+
+    if direct_pins:
+        with ThreadPoolExecutor(max_workers=6) as pool:
+            requests = []
+            for pin, entry in zip(direct_pins, pool.map(locate, direct_pins)):
+                remaining -= client.checked_size(entry, remaining)
+                requests.append((pin, entry))
+            for (pin, _), data in zip(requests, pool.map(download, requests)):
+                contents[pin["target"]] = data
     return build_bundle(pins, contents)
+
+
+def check_archive_member(pin, client, indexes):
+    archive = pin["archive"]
+    key = (pin["source"], pin["commit"], archive["index"])
+    if key not in indexes:
+        data = client.blob(*key, 2_000_000)
+        try:
+            index = json.loads(data)
+        except (ValueError, RecursionError):
+            raise StudyError("invalid remote archive index") from None
+        members = index.get("members") if isinstance(index, dict) else None
+        require(isinstance(members, dict), "remote archive index lacks member map")
+        indexes[key] = members
+    member = indexes[key].get(archive["member"])
+    require(isinstance(member, dict) and member.get("sha256") == archive["original_sha256"],
+            f"fixed archive member hash mismatch: {pin['target']}")
 
 
 def generated(files):
@@ -93,7 +136,7 @@ def update(root, client, *, check):
     pins = current_pins(snapshot)
     actual = generated(snapshot)
     base = {path: data for path, data in snapshot.items() if not path.startswith(GEN + "/")}
-    bundle = rebuild(pins, client, sum(map(len, base.values())))
+    bundle = rebuild(pins, client, base)
     count, size, pinned, pending = verify_files(base | bundle)
     differences = list(diff_bundle(actual, bundle))
     if check:
@@ -123,7 +166,7 @@ def describe_candidates(files, client, specs):
     for source, ref in requests:
         candidate = client.resolve_branch(source, ref)
         print(f"CANDIDATE {source} {ref} {candidate}")
-        matches = [pin for pin in pins if pin["source"] == source]
+        matches = [pin for pin in pins if pin["source"] == source and "archive" not in pin]
         if not matches:
             print("  No approved paths for comparison.")
         for pin in matches:

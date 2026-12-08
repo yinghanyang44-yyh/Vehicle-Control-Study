@@ -10,7 +10,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from github_source import GitHub
-from study_bundle import build_bundle, budget
+from study_bundle import build_bundle, budget, render_excerpt
 from study_policy import (
     APPROVALS, CATALOG, CHAPTERS, GEN, MAX_BYTES, MAX_FILES, ROOT, TRANSACTION,
     StudyError, json_bytes, load_pins, parse_json, read_text, scan, sha256,
@@ -209,6 +209,36 @@ class UpdateTests(unittest.TestCase):
             files[path] = files[path].decode().replace("待源审计", "已审阅").encode()
         files[CATALOG] = json_bytes(catalog)
         self.assertEqual(verify_files(files, import_ready=True)[2:], (1, []))
+
+    def test_retained_archive_matches_fixed_member(self):
+        member = "native/executed_source_snapshot/" + PIN["path"]
+        index = "integration/evidence/run/originals/INDEX.json"
+        archive = dict(index=index, member=member, vehicle_commit="9" * 40,
+                       run_mode="test activation", original_sha256=PIN["sha256"], changes="none")
+        self.pin(archive=archive)
+        path = self.root / "11/snapshots" / PIN["target"]
+        path.parent.mkdir(parents=True)
+        path.write_bytes(PAYLOAD)
+        remote_index = json_bytes({"members": {member: {"sha256": sha256(PAYLOAD)}}})
+        client = FixtureGitHub()
+        with patch.object(client, "blob", return_value=remote_index) as fetch:
+            update(self.root, client, check=False)
+            update(self.root, client, check=True)
+        self.assertEqual(fetch.call_count, 2)
+        self.assertFalse((self.root / GEN / "files" / PIN["target"]).exists())
+        path.write_bytes(b"altered")
+        with patch.object(client, "blob", return_value=remote_index), self.assertRaises(StudyError):
+            update(self.root, client, check=True)
+
+    def test_redaction_deterministic_and_enforces_original_hash(self):
+        excerpt = dict(original_sha256=PIN["sha256"], omit_lines=[2])
+        redacted = render_excerpt(PAYLOAD, excerpt)
+        self.assertNotIn(b"y = x;", redacted)
+        self.pin(excerpt=excerpt, target="example.m.md", sha256=sha256(redacted))
+        update(self.root, FixtureGitHub(), check=False)
+        update(self.root, FixtureGitHub(), check=True)
+        with self.assertRaisesRegex(StudyError, "original SHA256"):
+            render_excerpt(b"spoofed", excerpt)
 
     def test_failed_hash_keeps_old_output(self):
         self.pin(sha256="a" * 64)

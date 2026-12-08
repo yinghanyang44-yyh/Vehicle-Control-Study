@@ -1,0 +1,291 @@
+{
+  "repo": "yinghanyang44-yyh/offroad-self-recovery-lab",
+  "references": [
+    {
+      "repo": "yinghanyang44-yyh/offroad-self-recovery-lab",
+      "commit": "7a70cd7e247140353f880f7426ef961b373fbc62",
+      "path": "integration/dctg/evidence/S3_a2_rr20/README.md",
+      "status": "sealed-receipt",
+      "chapter": "09",
+      "business_date": "2026-12-08",
+      "evidence": "RR20 last complete physical frame 0.8100 s, scene stop 32, verdict aborted-unjudged",
+      "role": "executed-run-report",
+      "pr": 36
+    },
+    {
+      "repo": "yinghanyang44-yyh/offroad-self-recovery-lab",
+      "commit": "7a70cd7e247140353f880f7426ef961b373fbc62",
+      "path": "integration/dctg/evidence/S3_a2_rr20/SCORE.json",
+      "status": "sealed-receipt",
+      "chapter": "09",
+      "business_date": "2026-12-08",
+      "evidence": "owner_rows all 0 over 811 ticks, mode_admissions empty, NORMAL phase, HG only at 0.555 s",
+      "role": "python-rescore",
+      "pr": 36
+    },
+    {
+      "repo": "yinghanyang44-yyh/offroad-self-recovery-lab",
+      "commit": "7a70cd7e247140353f880f7426ef961b373fbc62",
+      "path": "integration/dctg/evidence/S3_a2_rr20/RR20_FREEZE.json",
+      "status": "frozen-input",
+      "chapter": "09",
+      "business_date": "2026-12-08",
+      "evidence": "A2 protocol with rut depth 0.2 m, release 0.5 s, force 4200 N, window 10 s",
+      "role": "locked-scenario",
+      "pr": 36
+    },
+    {
+      "repo": "yinghanyang44-yyh/offroad-self-recovery-lab",
+      "commit": "7a70cd7e247140353f880f7426ef961b373fbc62",
+      "path": "integration/dctg/S123_PARAMETERS.json",
+      "status": "frozen-parameter",
+      "chapter": "08",
+      "business_date": "2026-12-08",
+      "evidence": "sha256 02c6503348988e654f985ac439ec999ceb8c5f2f8021f970ff069a63e0f22c40 matches S1, S2, S3 and RR20 receipts",
+      "role": "locked-calibration",
+      "pr": 36
+    },
+    {
+      "repo": "yinghanyang44-yyh/offroad-self-recovery-lab",
+      "commit": "7a70cd7e247140353f880f7426ef961b373fbc62",
+      "path": "integration/dctg/dctg_parameters.m",
+      "status": "pullable-and-executed",
+      "chapter": "08",
+      "business_date": "2026-12-08",
+      "evidence": "sha256 a7c088b1abd5c63b2b47cbabd60b49076d7d0207e4d36355a89eb4a318c57ec6 equals the vehicle file; edges on line 8",
+      "role": "executed-calibration-code",
+      "pr": 36
+    },
+    {
+      "repo": "yinghanyang44-yyh/offroad-self-recovery-lab",
+      "commit": "306f853983ff5c23a5f83018fe65920aff1855ec",
+      "path": "integration/dctg/evidence/S3_a2_d59a_4x1/README.md",
+      "status": "sealed-receipt",
+      "chapter": "09",
+      "business_date": "2026-12-08",
+      "evidence": "NORMAL_PASSAGE at 6.8310 s with scene stop 32; DCTG owner not observed",
+      "role": "executed-run-report",
+      "pr": 35
+    },
+    {
+      "repo": "yinghanyang44-yyh/offroad-self-recovery-lab",
+      "commit": "306f853983ff5c23a5f83018fe65920aff1855ec",
+      "path": "integration/dctg/evidence/S3_a2_d59a_4x1/SCORE.json",
+      "status": "sealed-receipt",
+      "chapter": "09",
+      "business_date": "2026-12-08",
+      "evidence": "6832 ticks owner 0, mode_admissions empty, physical LG at 3.032 s and TV at 6.239 s",
+      "role": "python-rescore",
+      "pr": 35
+    },
+    {
+      "repo": "yinghanyang44-yyh/offroad-self-recovery-lab",
+      "commit": "306f853983ff5c23a5f83018fe65920aff1855ec",
+      "path": "integration/dctg/evidence/S3_a2_d59a_4x1/DCTG_VEHICLE.json",
+      "status": "sealed-receipt",
+      "chapter": "08",
+      "business_date": "2026-12-08",
+      "evidence": "Locks executed controller sha256 values and records replay vehicle ef8e763d5196d1263b7197f08a91fa4eb28a0c55 as sharing those control-file hashes",
+      "role": "source-lock",
+      "pr": 35
+    },
+    {
+      "repo": "yinghanyang44-yyh/offroad-self-recovery-lab",
+      "commit": "306f853983ff5c23a5f83018fe65920aff1855ec",
+      "path": "integration/dctg/candidates/S3_a2_rr18/README.md",
+      "status": "engineering-candidate",
+      "chapter": "09",
+      "business_date": "2026-12-08",
+      "evidence": "Offline 18 cm preparation on the S3 evidence commit; no native end frame",
+      "role": "not-executed",
+      "pr": 35
+    },
+    {
+      "repo": "yinghanyang44-yyh/offroad-self-recovery-lab",
+      "commit": "5ef9ece5ba91a0e9b72b226ce97cb585cabb26e4",
+      "path": "integration/dctg/evidence/S2_r1_d59a_4x1/README.md",
+      "status": "owner-withdrawn",
+      "chapter": "09",
+      "business_date": "2026-12-08",
+      "evidence": "Cooperative stop at 0.4745 s, result unjudged, DCTG takeover not observed",
+      "role": "executed-run-report",
+      "pr": 34
+    },
+    {
+      "repo": "yinghanyang44-yyh/offroad-self-recovery-lab",
+      "commit": "5ef9ece5ba91a0e9b72b226ce97cb585cabb26e4",
+      "path": "integration/dctg/evidence/S2_r1_d59a_4x1/withdrawn/WITHDRAWAL.json",
+      "status": "owner-withdrawn",
+      "chapter": "09",
+      "business_date": "2026-12-08",
+      "evidence": "classification OWNER_CANCELLED, one simulation call",
+      "role": "stop-receipt",
+      "pr": 34
+    },
+    {
+      "repo": "yinghanyang44-yyh/offroad-self-recovery-lab",
+      "commit": "5ef9ece5ba91a0e9b72b226ce97cb585cabb26e4",
+      "path": "integration/dctg/evidence/S2_r1_d59a_4x1/withdrawn/FAILURE.json",
+      "status": "recorded-fault-text",
+      "chapter": "09",
+      "business_date": "2026-12-08",
+      "evidence": "Front powertrain S-function assert text kept separate from the withdrawal classification",
+      "role": "fault-record",
+      "pr": 34
+    },
+    {
+      "repo": "yinghanyang44-yyh/offroad-self-recovery-lab",
+      "commit": "7427503804de1dd2c297ca262613c3094a0996ea",
+      "path": "integration/dctg/evidence/S1_d59a_4x1_cold_replay/README.md",
+      "status": "sealed-receipt",
+      "chapter": "09",
+      "business_date": "2026-12-07",
+      "evidence": "14.5000 s replay, four-wheel exit 8.7445 s, stable window 9.7445 s, handback CANCEL_DRIVER at 11.1420 s, success latch 0",
+      "role": "executed-run-report",
+      "pr": 33
+    },
+    {
+      "repo": "yinghanyang44-yyh/offroad-self-recovery-lab",
+      "commit": "5a26fc0af05f51b13f2fb2e8b1498c4bf84228a2",
+      "path": "integration/dctg/evidence/S1_d59a_4x1/README.md",
+      "status": "historical-stop",
+      "chapter": "09",
+      "business_date": "2026-12-06",
+      "evidence": "Manual takeover 5.500 s, active publish 5.600 s, capture stop 8.1710 s, rear wheels still in rut",
+      "role": "executed-run-report",
+      "pr": 32
+    },
+    {
+      "repo": "yinghanyang44-yyh/offroad-self-recovery-lab",
+      "commit": "5a26fc0af05f51b13f2fb2e8b1498c4bf84228a2",
+      "path": "integration/dctg/evidence/S1_d59a_4x1/DCTG_VEHICLE.json",
+      "status": "sealed-receipt",
+      "chapter": "08",
+      "business_date": "2026-12-06",
+      "evidence": "execution head bf1a7f5adeee92793a09f8baca888d14fb2634b6, theory_reference f65b146c981d10dbc5c90d9ee56e06d311d02663, axle_retention true",
+      "role": "source-lock",
+      "pr": 32
+    },
+    {
+      "repo": "yinghanyang44-yyh/offroad-self-recovery-lab",
+      "commit": "f65b146c981d10dbc5c90d9ee56e06d311d02663",
+      "path": "research/dynamic_capability_topology/README.md",
+      "status": "theory-offline",
+      "chapter": "08",
+      "business_date": "2026-12-06",
+      "evidence": "States that the directory does not modify control code and has no native validation yet",
+      "role": "not-executed",
+      "pr": 31
+    },
+    {
+      "repo": "yinghanyang44-yyh/offroad-self-recovery-lab",
+      "commit": "f65b146c981d10dbc5c90d9ee56e06d311d02663",
+      "path": "research/dynamic_capability_topology/07_AXLE_RETENTION.md",
+      "status": "theory-offline",
+      "chapter": "08",
+      "business_date": "2026-12-06",
+      "evidence": "Old front-first replay unloaded the rear at S1 5.600 s; retain rule stated here later matches executed dctg_axle_split.m",
+      "role": "formula-reference",
+      "pr": 31
+    },
+    {
+      "repo": "yinghanyang44-yyh/offroad-self-recovery-lab",
+      "commit": "f65b146c981d10dbc5c90d9ee56e06d311d02663",
+      "path": "research/dynamic_capability_topology/dctg_lib.py",
+      "status": "theory-offline",
+      "chapter": "11",
+      "business_date": "2026-12-06",
+      "evidence": "Header says the single online chain is MATLAB authority_tick; this library is not a second allocator. Front efficiency constant differs from the online transmission parameter",
+      "role": "python-formula-reference",
+      "pr": 31
+    },
+    {
+      "repo": "yinghanyang44-yyh/offroad-self-recovery-lab",
+      "commit": "f65b146c981d10dbc5c90d9ee56e06d311d02663",
+      "path": "research/dynamic_capability_topology/capability.py",
+      "status": "theory-offline",
+      "chapter": "08",
+      "business_date": "2026-12-06",
+      "evidence": "Gear ratios g=4, l=99/31, km=3.6, ka=3.96, eta 0.96 and 0.98. Not called by dctg_tick",
+      "role": "python-formula-reference",
+      "pr": 31
+    },
+    {
+      "repo": "yinghanyang44-yyh/offroad-self-recovery-lab",
+      "commit": "06612a787c87772c8db7e9d12babaf631d06f6d0",
+      "path": "PROJECT_SOT.md",
+      "status": "stale-relative-to-later-evidence",
+      "chapter": "09",
+      "business_date": "2026-12-06",
+      "evidence": "Authority SOT head predates the S1 replay, S2, S3 and RR20 receipts. Later evidence commits supersede it for those runs",
+      "role": "sot-snapshot",
+      "pr": 29
+    },
+    {
+      "repo": "yinghanyang44-yyh/offroad-self-recovery-lab",
+      "commit": "7a70cd7e247140353f880f7426ef961b373fbc62",
+      "path": "integration/authority/authority_tick.m",
+      "status": "pullable-not-the-executed-blob",
+      "chapter": "11",
+      "business_date": "2026-12-05",
+      "evidence": "Lab blob sha256 990256fc4fa00f34d7a686c43675b0175703fd8c111bfcbfa4ab85be77c7a199; executed vehicle file sha256 ebce0034140ec0ad4d6142492e55220fded73be47cc4bd61e21cb3312c16d702",
+      "role": "do-not-use-as-executed-source",
+      "pr": 29
+    },
+    {
+      "repo": "yinghanyang44-yyh/offroad-self-recovery-lab",
+      "commit": "880f8b4a42fa83df9a4ee83b9da0dd21ea9edba3",
+      "path": "src/recovery/terrain/AUTHORITY_OVERLAY.md",
+      "status": "pinned-by-receipt",
+      "chapter": "09",
+      "business_date": "2026-12-04",
+      "evidence": "Named as terrain_source by the S1, S2 and S3 vehicle receipts. Byte equality with the vehicle terrain bridge was not re-hashed here",
+      "role": "terrain-pin",
+      "pr": 27
+    },
+    {
+      "repo": "yinghanyang44-yyh/offroad-self-recovery-lab",
+      "commit": "c5e8d70e878399a24c7c54de898f792bd5022e3e",
+      "path": "research/recovery_mechanisms/rising_grade/vhist2/README.md",
+      "status": "other-evidence-line",
+      "chapter": "09",
+      "business_date": "2026-12-05",
+      "evidence": "Grade-screening archive. Not an S1, A2 or RR20 execution head",
+      "role": "out-of-scope-for-these-runs",
+      "pr": 28
+    },
+    {
+      "repo": "yinghanyang44-yyh/offroad-self-recovery-lab",
+      "commit": "6d72f2270b1c872dfb6a8e276d5aa3cd70b3b0c7",
+      "path": "scripts/fast/GRADE08_PREFLIGHT.md",
+      "status": "other-evidence-line",
+      "chapter": "09",
+      "business_date": "2026-12-04",
+      "evidence": "Fast-plant and G08 readback. Not an S1, A2 or RR20 execution head",
+      "role": "out-of-scope-for-these-runs",
+      "pr": 25
+    },
+    {
+      "repo": "yinghanyang44-yyh/offroad-self-recovery-lab",
+      "commit": "d027f5b96c3005a63870b237ac48f62492add5ba",
+      "path": "integration/dctg/SC2DTYC_4X1_EQUIVALENCE.md",
+      "status": "pullable-not-the-executed-blob",
+      "chapter": "11",
+      "business_date": "2026-12-06",
+      "evidence": "Lab equivalence note. Executed 4x1 candidate sha256 is b2204c2b58fafae625da53596651ab2e731197662d10eb658f02c143dfcfc8e3 on the vehicle tree",
+      "role": "contact-reference",
+      "pr": null
+    },
+    {
+      "repo": "yinghanyang44-yyh/offroad-self-recovery-lab",
+      "commit": "df0dbd5da59901a538f33ae64270a4691c9e61be",
+      "path": "docs/science-design/s3_sidewall/README.md",
+      "status": "engineering-candidate",
+      "chapter": "09",
+      "business_date": "2026-12-08",
+      "evidence": "SW1-v1 design only: no MATLAB run, no road-service call, no locks. Head unchanged at audit close",
+      "role": "not-executed",
+      "pr": 5
+    }
+  ]
+}

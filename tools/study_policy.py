@@ -16,6 +16,7 @@ SOURCES = {
     "terrain": "yinghanyang44-yyh/offroad-2d-capability-lab",
 }
 GEN = "11/generated"
+RETAINED = "11/snapshots"
 TRANSACTION = "11/.study-update"
 APPROVALS = "approved_sources.json"
 CATALOG = "study.json"
@@ -201,7 +202,7 @@ def load_pins(data):
                 "status", "business_date", "claim", "scope"}
     for index, pin in enumerate(pins, 1):
         label = f"pin {index}"
-        require(isinstance(pin, dict) and required <= pin.keys() <= required | {"lines", "pr"},
+        require(isinstance(pin, dict) and required <= pin.keys() <= required | {"lines", "pr", "archive", "excerpt"},
                 f"{label}: invalid fields")
         for key in ("source", "commit", "path", "target", "sha256",
                     "status", "business_date", "claim", "scope"):
@@ -227,15 +228,28 @@ def load_pins(data):
             require(type(pin["pr"]) is int and pin["pr"] > 0, f"{label}: invalid PR number")
         admitted_path(pin["path"], source=True)
         admitted_path(pin["target"], source=True)
-        require(PurePosixPath(pin["path"]).suffix.lower()
-                == PurePosixPath(pin["target"]).suffix.lower(),
-                f"{label}: target must preserve the source format")
+        source_suffix = PurePosixPath(pin["path"]).suffix.lower()
+        target_suffix = PurePosixPath(pin["target"]).suffix.lower()
+        if "archive" in pin:
+            validate_archive(pin, label, source_suffix, target_suffix)
+            require("excerpt" not in pin, f"{label}: use archive changes for retained excerpts")
+        elif "excerpt" in pin:
+            excerpt = pin["excerpt"]
+            require(isinstance(excerpt, dict) and set(excerpt) == {"original_sha256", "omit_lines"}
+                    and target_suffix == ".md", f"{label}: invalid remote excerpt")
+            single_line(excerpt["original_sha256"], f"{label} original SHA256")
+            omitted = excerpt["omit_lines"]
+            require(SHA256.fullmatch(excerpt["original_sha256"]) and isinstance(omitted, list)
+                    and omitted and all(type(line) is int and line > 0 for line in omitted)
+                    and sorted(set(omitted)) == omitted, f"{label}: invalid excerpt lock")
+        else:
+            require(source_suffix == target_suffix, f"{label}: target must preserve the source format")
         for parent in PurePosixPath(pin["target"]).parents:
             path = parent.as_posix()
             require(directories.setdefault(path.casefold(), path) == path,
                     f"{label}: inconsistent target directory casing")
         folded = pin["target"].casefold()
-        location = (pin["source"], pin["path"])
+        location = (pin["source"], pin["commit"], pin["path"])
         require(folded not in targets and location not in source_locations
                 and pin["sha256"] not in hashes, f"{label}: duplicate target, source path or content")
         targets.add(folded)
@@ -246,3 +260,22 @@ def load_pins(data):
         require(not any(parent.as_posix() in targets for parent in PurePosixPath(target).parents),
                 "target file and directory collide")
     return sorted(pins, key=lambda pin: pin["target"].casefold())
+
+
+def validate_archive(pin, label, source_suffix, target_suffix):
+    archive = pin["archive"]
+    fields = {"index", "member", "vehicle_commit", "run_mode", "original_sha256", "changes"}
+    require(isinstance(archive, dict) and set(archive) == fields, f"{label}: invalid archive fields")
+    for field, value in archive.items():
+        single_line(value, f"{label} archive {field}")
+    admitted_path(archive["index"], source=True)
+    require(archive["index"].endswith("/originals/INDEX.json"),
+            f"{label}: expected a fixed source archive index")
+    relative_path(archive["member"])
+    require(archive["member"].endswith("/" + pin["path"])
+            and SHA1.fullmatch(archive["vehicle_commit"])
+            and SHA256.fullmatch(archive["original_sha256"]), f"{label}: invalid archive provenance")
+    exact = pin["sha256"] == archive["original_sha256"]
+    require((exact and archive["changes"] == "none" and source_suffix == target_suffix)
+            or (not exact and archive["changes"] != "none" and target_suffix == ".md"),
+            f"{label}: archive excerpt must describe its changes and use Markdown")

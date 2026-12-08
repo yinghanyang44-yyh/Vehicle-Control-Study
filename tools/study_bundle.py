@@ -3,8 +3,8 @@
 from urllib.parse import quote
 
 from study_policy import (
-    CHAPTERS, GEN, MAX_BYTES, MAX_FILES, SOURCES, STATUSES,
-    StudyError, json_bytes, read_text, require, sha256,
+    CHAPTERS, GEN, MAX_BYTES, MAX_FILES, RETAINED, SOURCES, STATUSES,
+    json_bytes, parse_json, read_text, require, sha256,
 )
 
 
@@ -13,6 +13,30 @@ def markdown_text(value):
     for character in "\\*_" + chr(96) + "[]<>":
         value = value.replace(character, "\\" + character)
     return value
+
+
+def payload_path(pin):
+    prefix = RETAINED if "archive" in pin else f"{GEN}/files"
+    return f"{prefix}/{pin['target']}"
+
+
+def payload_link(pin):
+    return ("../snapshots/" if "archive" in pin else "files/") + quote(pin["target"])
+
+
+def render_excerpt(data, excerpt):
+    require(sha256(data) == excerpt["original_sha256"], "excerpt original SHA256 mismatch")
+    try:
+        lines = data.decode("utf-8").splitlines()
+    except UnicodeDecodeError:
+        require(False, "excerpt original requires UTF-8")
+    require(excerpt["omit_lines"][-1] <= len(lines), "excerpt omission is outside original")
+    omitted = set(excerpt["omit_lines"])
+    code = [f"{number:04d}  " + ("% [已省略此行]" if number in omitted else line)
+            for number, line in enumerate(lines, 1)]
+    fence = chr(96) * 3
+    return ("# 脱敏源码摘录\n\n左栏为原始行号。省略行以标记替换。\n\n"
+            + fence + "text\n" + "\n".join(code) + "\n" + fence + "\n").encode()
 
 
 def build_bundle(pins, contents):
@@ -24,12 +48,15 @@ def build_bundle(pins, contents):
         data = contents[target]
         body = read_text(data, target)
         require(sha256(data) == pin["sha256"], f"SHA256 mismatch: {target}")
-        if "lines" in pin:
+        archive = pin.get("archive")
+        if "lines" in pin and (not archive or archive["changes"] == "none"):
             require(pin["lines"][1] <= len(body.splitlines()),
                     f"source line range exceeds file: {target}")
-        bundle[f"{GEN}/files/{target}"] = data
-        local_link = "files/" + quote(target)
-        source_location = "/".join((SOURCES[pin["source"]], "blob", pin["commit"], quote(pin["path"])))
+        if not archive:
+            bundle[payload_path(pin)] = data
+        local_link = payload_link(pin)
+        source_path = archive["index"] if archive else pin["path"]
+        source_location = "/".join((SOURCES[pin["source"]], "blob", pin["commit"], quote(source_path)))
         line_suffix = ""
         if "lines" in pin:
             start, end = pin["lines"]
@@ -37,7 +64,7 @@ def build_bundle(pins, contents):
         index += [
             f"## {markdown_text(target)}", "",
             f"- [库内完整文件]({local_link})",
-            f"- [GitHub 固定出处](https://github.com/{source_location}{line_suffix})",
+            f"- [GitHub 固定出处](https://github.com/{source_location}{line_suffix if not archive else ''})",
             f"- 源仓库 {SOURCES[pin['source']]}",
             f"- 提交 {pin['commit']}",
             f"- 源路径 {markdown_text(pin['path'])}",
@@ -48,6 +75,19 @@ def build_bundle(pins, contents):
             f"- 适用边界 {markdown_text(pin['scope'])}",
             "- 对应章节 " + "、".join(sorted(pin["chapters"])),
         ]
+        if archive:
+            index += [
+                f"- 执行车型提交 {archive['vehicle_commit']}",
+                f"- 归档成员 {markdown_text(archive['member'])}",
+                f"- 运行模式 {markdown_text(archive['run_mode'])}",
+                f"- 原件 SHA256 {archive['original_sha256']}",
+                f"- 副本处理 {markdown_text(archive['changes']) if archive['changes'] != 'none' else '原字节保留'}",
+            ]
+        if "excerpt" in pin:
+            excerpt = pin["excerpt"]
+            index.append(f"- 原件 SHA256 {excerpt['original_sha256']}")
+            index.append("- 脱敏处理：省略原始行 " + "、".join(map(str, excerpt["omit_lines"]))
+                         + "，其余行加原行号。")
         if "lines" in pin:
             index.append(f"- 相关源行 {start}–{end}")
         if "pr" in pin:
@@ -61,7 +101,7 @@ def build_bundle(pins, contents):
                 navigation += [f"## [第 {chapter} 章](../../{chapter}/README.md)", ""]
                 for pin in members:
                     label = markdown_text(pin["target"])
-                    navigation.append(f"- [{label}](files/{quote(pin['target'])})"
+                    navigation.append(f"- [{label}]({payload_link(pin)})"
                                       f" · {STATUSES[pin['status']]}")
                 navigation.append("")
     else:
@@ -93,8 +133,6 @@ def diff_bundle(actual, expected):
 
 
 def verify_previous(actual):
-    from study_policy import parse_json
-
     if not actual:
         return
     marker = f"{GEN}/inventory.json"

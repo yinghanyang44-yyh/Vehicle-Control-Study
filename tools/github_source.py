@@ -84,12 +84,21 @@ class GitHub:
     def blob(self, source, commit, path, max_size=MAX_BYTES):
         entry = self.entry(source, commit, path)
         require(entry is not None, f"approved source file missing: {source}/{path}")
+        self.checked_size(entry, max_size)
+        return self.read_entry(source, entry)
+
+    @staticmethod
+    def checked_size(entry, max_size):
         require(entry.get("type") == "blob" and entry.get("mode") in {"100644", "100755"},
                 "source file must be a regular Git blob")
-        blob_sha = entry["sha"]
         size = entry.get("size")
         require(type(size) is int and 0 <= size <= max_size,
                 "source blob exceeds the remaining import budget or has invalid size")
+        return size
+
+    def read_entry(self, source, entry):
+        blob_sha = entry["sha"]
+        size = entry["size"]
         reply = self.api(source, "git/blobs/" + blob_sha)
         require(reply.get("sha") == blob_sha and reply.get("size") == size
                 and reply.get("encoding") == "base64" and isinstance(reply.get("content"), str),

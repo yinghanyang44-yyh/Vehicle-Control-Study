@@ -9,9 +9,9 @@ from urllib.parse import unquote, urlsplit
 
 sys.dont_write_bytecode = True
 
-from study_bundle import budget, build_bundle, diff_bundle
+from study_bundle import budget, build_bundle, diff_bundle, payload_path
 from study_policy import (
-    APPROVALS, CATALOG, CHAPTERS, GEN, ROOT, StudyError,
+    APPROVALS, CATALOG, CHAPTERS, GEN, RETAINED, ROOT, StudyError,
     load_pins, parse_json, require, scan, sha256, single_line,
 )
 
@@ -20,6 +20,7 @@ CODE = re.compile(r"\.(?:m|py|c|cc|cpp|h|hpp|f|f90|js|ts|jl|rs|ps1|sh|cmd|bat|te
 HEADING = re.compile(r"^ {0,3}#{1,6} +(.+?)\s*#*\s*$", re.M)
 FENCE = re.compile(r"^ {0,3}(" + chr(96) + r"{3,}|~{3,})(.*)$")
 INLINE_CODE = re.compile(r"(" + chr(96) + r"+).*?\1")
+MATH = re.compile(r"(?<!\\)\$\$.*?(?<!\\)\$\$|(?<!\\)\$(?!\$)[^$\n]*?(?<!\\)\$", re.S)
 DESTINATION = r"""(?:<[^<>\n]*>|(?:\\[()]|\([^()\n]*\)|[^\s()])*?)"""
 TITLE = r"""(?:\s+(?:"[^"\n]*"|'[^'\n]*'|\([^()\n]*\)))?"""
 INLINE = re.compile(r"(?<!\\)\]\(\s*(" + DESTINATION + r")" + TITLE + r"\s*\)")
@@ -74,7 +75,7 @@ def anchors(markdown):
 
 def link_targets(markdown):
     # Hide backtick spans in prose, but preserve an inline-code link label.
-    prose = INLINE_CODE.sub("code", markdown)
+    prose = MATH.sub("math", INLINE_CODE.sub("code", markdown))
     references = set()
     for match in REFERENCE.finditer(prose):
         title = " ".join(match[1].casefold().split())
@@ -150,8 +151,11 @@ def verify_files(files, *, import_ready=False):
 
     pins = load_pins(files[APPROVALS])
     contents = {}
+    retained = {path for path in files if path.startswith(RETAINED + "/")}
+    approved_retained = {payload_path(pin) for pin in pins if "archive" in pin}
+    require(retained == approved_retained, "retained snapshots differ from approved paths")
     for pin in pins:
-        path = f"{GEN}/files/{pin['target']}"
+        path = payload_path(pin)
         require(path in files, f"approved file is missing: {path}")
         contents[pin["target"]] = files[path]
     expected = build_bundle(pins, contents)

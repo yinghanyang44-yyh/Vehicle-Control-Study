@@ -1,3 +1,4 @@
 * text=auto eol=lf
 11/generated/** -text
+11/snapshots/** -text
 update.cmd text eol=crlf
