@@ -1,0 +1,1138 @@
+{
+ "schema": "vehicle-control-study/sources/v1",
+ "scope": "audit/master chapters 01,02,06,07 + MASTER_EVIDENCE",
+ "source_repo": "yinghanyang44-yyh/master-thesis-dctvds",
+ "audited_refs": {
+  "main_sot": "8599e98df93e46f93d3b011c55c88479a13b1314",
+  "current_execution_candidate": "9d509a9aeb4413a70df6168d5012a4cee5952e30",
+  "joint850_archive": "1cfa530423fbe4c0c6253a535380362dce145d9f"
+ },
+ "status_vocabulary": {
+  "FORMAL_SOT": "main 分支 MASTER_PROJECT_SOT.md 正文（其内容自身仍区分 PASS/HOLD/FAIL）",
+  "FORMAL_MAIN_BASELINE": "main 正式工程基线 A41 指针与其前桥源码",
+  "ENGINEERING_CANDIDATE_NO_PR": "无 PR、未入 SOT 的最新工程分支提交（850 m 冻结执行）",
+  "DRAFT_PR_CANDIDATE": "Draft PR 头提交上的候选证据",
+  "DRAFT_PR_CANDIDATE_SUPERSEDED_BY_E01": "Draft 候选，其方法被 2026-12-04 Owner 决策取代",
+  "CLOSED_NOT_FORMAL": "已关闭的 PR/工作区，不作正式版本",
+  "HISTORICAL": "早期分支上的历史证据"
+ },
+ "files": [
+  {
+   "key": "E01",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "8599e98df93e46f93d3b011c55c88479a13b1314",
+   "path": "MASTER_PROJECT_SOT.md",
+   "lines": "13-24",
+   "status": "FORMAL_SOT",
+   "chapter": [
+    "01",
+    "07"
+   ],
+   "evidence": "2026-12-04 Owner 决策：RECOVERY 独立直接接管 Engine/P2/Main/Aux/8AT/后桥模式，不经 QP/MCQP-C；NORMAL 继续 MCQP-C；实现在独立仓库 offroad-self-recovery-lab（本审计源外）",
+   "role": "owner_decision",
+   "business_date": "2026-12-04",
+   "path_verified_in_tree": true
+  },
+  {
+   "key": "E02",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "8599e98df93e46f93d3b011c55c88479a13b1314",
+   "path": "MASTER_PROJECT_SOT.md",
+   "lines": "28-47",
+   "status": "FORMAL_SOT",
+   "chapter": [
+    "01",
+    "07"
+   ],
+   "evidence": "v26.1：PR65 V2-D1 部件级 Scope C 收口；六方向真实 ACK；连续等级 LG×1.417/TC×1.444/TV+×1.500；s30 跨降额 FAIL；高速 TC 跳闸；READY_FOR_VEHICLE_INTEGRATION=NO",
+   "role": "sot_snapshot",
+   "business_date": "2026-11-16",
+   "path_verified_in_tree": true
+  },
+  {
+   "key": "E03",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "8599e98df93e46f93d3b011c55c88479a13b1314",
+   "path": "MASTER_PROJECT_SOT.md",
+   "lines": "55-61",
+   "status": "FORMAL_SOT",
+   "chapter": [
+    "01"
+   ],
+   "evidence": "v26.0-A Owner 路线冻结：V2-D1 唯一后桥开发主线；V1 新增研发停止但证据保留；G1 齿轮 26/104、31/99、20/26/72、25/37/99；D1 电机 170/80/1000、90/40/1000；同步器 800、半轴 1150",
+   "role": "owner_route_freeze",
+   "business_date": "2026-11-16",
+   "path_verified_in_tree": true
+  },
+  {
+   "key": "E04",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "8599e98df93e46f93d3b011c55c88479a13b1314",
+   "path": "MASTER_PROJECT_SOT.md",
+   "lines": "63-70",
+   "status": "FORMAL_SOT",
+   "chapter": [
+    "01"
+   ],
+   "evidence": "PR59–65 原生进度；有损映射 0.9408 与原 1%/0.5% 无损门 FAIL 分列",
+   "role": "sot_snapshot",
+   "business_date": "2026-11-16",
+   "path_verified_in_tree": true
+  },
+  {
+   "key": "E05",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "8599e98df93e46f93d3b011c55c88479a13b1314",
+   "path": "MASTER_PROJECT_SOT.md",
+   "lines": "72-77",
+   "status": "FORMAL_SOT",
+   "chapter": [
+    "02",
+    "07"
+   ],
+   "evidence": "S1 任务定义；PR62/64 S1 3.000 s/2.787 m 未脱困；MyRR 有符号；TV 非直线脱困默认模式",
+   "role": "sot_snapshot",
+   "business_date": "2026-11-16",
+   "path_verified_in_tree": true
+  },
+  {
+   "key": "E06",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "8599e98df93e46f93d3b011c55c88479a13b1314",
+   "path": "MASTER_PROJECT_SOT.md",
+   "lines": "79-91",
+   "status": "FORMAL_SOT",
+   "chapter": [
+    "02"
+   ],
+   "evidence": "PR67 离线接线；常规整车原生只用 Accelerator；S2/S3/六阶段受 TMRW 转向/外倾与材料绑定制约；晋级标志全部 NO/NOT_RUN",
+   "role": "sot_snapshot",
+   "business_date": "2026-11-16",
+   "path_verified_in_tree": true
+  },
+  {
+   "key": "E07",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "8599e98df93e46f93d3b011c55c88479a13b1314",
+   "path": "MASTER_PROJECT_SOT.md",
+   "lines": "99-115",
+   "status": "FORMAL_SOT",
+   "chapter": [
+    "01",
+    "07"
+   ],
+   "evidence": "v25.12 Owner 修订 SQ3：有效牵引连续优先，缺口≠中断；PR52 A/B 新口径下无中断",
+   "role": "owner_decision",
+   "business_date": "2026-11-13",
+   "path_verified_in_tree": true
+  },
+  {
+   "key": "E08",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "8599e98df93e46f93d3b011c55c88479a13b1314",
+   "path": "MASTER_PROJECT_SOT.md",
+   "lines": "143-153",
+   "status": "FORMAL_SOT",
+   "chapter": [
+    "01",
+    "07"
+   ],
+   "evidence": "PR52 TCU–MSS 最小协调：早期窗缺口 −88.13%，全窗 −5.46%；进一步调参暂停",
+   "role": "sot_snapshot",
+   "business_date": "2026-11-13",
+   "path_verified_in_tree": true
+  },
+  {
+   "key": "E09",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "8599e98df93e46f93d3b011c55c88479a13b1314",
+   "path": "MASTER_PROJECT_SOT.md",
+   "lines": "155-169",
+   "status": "FORMAL_SOT",
+   "chapter": [
+    "02",
+    "07"
+   ],
+   "evidence": "PR50 TV 同参考无独立横向优势（否定性结果）；PR51 三维四短窗守恒 PASS_BOUNDED",
+   "role": "sot_snapshot",
+   "business_date": "2026-11-12",
+   "path_verified_in_tree": true
+  },
+  {
+   "key": "E10",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "8599e98df93e46f93d3b011c55c88479a13b1314",
+   "path": "MASTER_PROJECT_SOT.md",
+   "lines": "171-183",
+   "status": "FORMAL_SOT",
+   "chapter": [
+    "01",
+    "02",
+    "07"
+   ],
+   "evidence": "PR48：71/74 ms 掉线→0/0 ms；LG→HG 399 ms 恢复与 8AT 2→3 重合；7 m/s A/B/C；PR49 坡面角动量/能量 HOLD",
+   "role": "sot_snapshot",
+   "business_date": "2026-11-12",
+   "path_verified_in_tree": true
+  },
+  {
+   "key": "E11",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "8599e98df93e46f93d3b011c55c88479a13b1314",
+   "path": "MASTER_PROJECT_SOT.md",
+   "lines": "185-197",
+   "status": "FORMAL_SOT",
+   "chapter": [
+    "01",
+    "06",
+    "07"
+   ],
+   "evidence": "H21 电机速度断点与 LG 基速 10.031 m/s；禁止 1200 N·m 恒定外推；46 次评分回放；250 m 带载 LG→HG 399 ms",
+   "role": "sot_snapshot",
+   "business_date": "2026-11-12",
+   "path_verified_in_tree": true
+  },
+  {
+   "key": "E12",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "8599e98df93e46f93d3b011c55c88479a13b1314",
+   "path": "MASTER_PROJECT_SOT.md",
+   "lines": "199-226",
+   "status": "FORMAL_SOT",
+   "chapter": [
+    "02",
+    "07"
+   ],
+   "evidence": "PR44 四模式六笔 ACK（指定请求）；返回 HG 掉线 72/74 ms；TMRW/三维/S3 物理门表",
+   "role": "sot_snapshot",
+   "business_date": "2026-11-12",
+   "path_verified_in_tree": true
+  },
+  {
+   "key": "E13",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "8599e98df93e46f93d3b011c55c88479a13b1314",
+   "path": "MASTER_PROJECT_SOT.md",
+   "lines": "228",
+   "status": "FORMAL_SOT",
+   "chapter": [
+    "01",
+    "02"
+   ],
+   "evidence": "Host 运行车 1919.2 kg/2.95 m/1.575 m；铺装半径 0.30404、TMRW 0.402 m 不可混用",
+   "role": "sot_snapshot",
+   "business_date": "2026-11-12",
+   "path_verified_in_tree": true
+  },
+  {
+   "key": "E14",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "8599e98df93e46f93d3b011c55c88479a13b1314",
+   "path": "MASTER_PROJECT_SOT.md",
+   "lines": "230-234",
+   "status": "FORMAL_SOT",
+   "chapter": [
+    "01"
+   ],
+   "evidence": "PR47：HG 2.2857、LG 5.4857、TV 3.2；四层能力口径；LG/TV 互斥只取并集",
+   "role": "sot_snapshot",
+   "business_date": "2026-11-12",
+   "path_verified_in_tree": true
+  },
+  {
+   "key": "E15",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "8599e98df93e46f93d3b011c55c88479a13b1314",
+   "path": "MASTER_PROJECT_SOT.md",
+   "lines": "252-258",
+   "status": "FORMAL_SOT",
+   "chapter": [
+    "06"
+   ],
+   "evidence": "v24 控制方法：A_drv∩C_tire∩D_req；MCQP-C 独占模式与转矩权；D1(轮地 NET)/D2(动力可交付) 命名",
+   "role": "sot_snapshot",
+   "business_date": "2026-11-10",
+   "path_verified_in_tree": true
+  },
+  {
+   "key": "E16",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "8599e98df93e46f93d3b011c55c88479a13b1314",
+   "path": "MASTER_PROJECT_SOT.md",
+   "lines": "260-289",
+   "status": "FORMAL_SOT",
+   "chapter": [
+    "02",
+    "06"
+   ],
+   "evidence": "R2 410 m 连续；R3.1 同 Plant 130 m A/B；SC2D-TYC/软土速度域限制",
+   "role": "sot_snapshot",
+   "business_date": "2026-11-10",
+   "path_verified_in_tree": true
+  },
+  {
+   "key": "E17",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "8599e98df93e46f93d3b011c55c88479a13b1314",
+   "path": "MASTER_PROJECT_SOT.md",
+   "lines": "315-381",
+   "status": "FORMAL_SOT",
+   "chapter": [
+    "06",
+    "07"
+   ],
+   "evidence": "v23：R2 为 SOT 登记研发执行版本 234dcb07；A41 HG→TV 时序；原/R1/R2 指标表；scoreFiltered 旧规则需恢复退出决策",
+   "role": "sot_snapshot",
+   "business_date": "2026-11-05",
+   "path_verified_in_tree": true
+  },
+  {
+   "key": "E18",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "8599e98df93e46f93d3b011c55c88479a13b1314",
+   "path": "MASTER_PROJECT_SOT.md",
+   "lines": "383-394",
+   "status": "FORMAL_SOT",
+   "chapter": [
+    "01",
+    "02"
+   ],
+   "evidence": "SUV 参数三层口径；半径 0.3040418/0.3093840/0.37448 分用途",
+   "role": "sot_snapshot",
+   "business_date": "2026-11-05",
+   "path_verified_in_tree": true
+  },
+  {
+   "key": "E19",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "8599e98df93e46f93d3b011c55c88479a13b1314",
+   "path": "MASTER_PROJECT_SOT.md",
+   "lines": "407-444",
+   "status": "FORMAL_SOT",
+   "chapter": [
+    "01",
+    "07"
+   ],
+   "evidence": "A41 正式有界工程基线：HG→TC 12/12、9/10、H4 FAIL；A39 超速/断油反例被拒",
+   "role": "formal_baseline_record",
+   "business_date": "2026-11-03",
+   "path_verified_in_tree": true
+  },
+  {
+   "key": "E20",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "8599e98df93e46f93d3b011c55c88479a13b1314",
+   "path": "MASTER_PROJECT_SOT.md",
+   "lines": "1043-1131",
+   "status": "FORMAL_SOT",
+   "chapter": [
+    "01",
+    "07"
+   ],
+   "evidence": "整车架构冻结：前 Engine+P2+8AT、后 DC-TVDS HG/TC/LG/TV 互斥、前后机械解耦、TV≠第四挡",
+   "role": "architecture_freeze",
+   "business_date": "2026-09-29",
+   "path_verified_in_tree": true
+  },
+  {
+   "key": "E21",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "8599e98df93e46f93d3b011c55c88479a13b1314",
+   "path": "MASTER_PROJECT_SOT.md",
+   "lines": "1160-1241",
+   "status": "FORMAL_SOT",
+   "chapter": [
+    "02"
+   ],
+   "evidence": "14DOF 结构=6+4×2；旧乘用车参数作废于目标车定量结论；SUV 轮胎基线无可辩护来源",
+   "role": "sot_section",
+   "business_date": "2026-09-29",
+   "path_verified_in_tree": true
+  },
+  {
+   "key": "E22",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "8599e98df93e46f93d3b011c55c88479a13b1314",
+   "path": "MASTER_PROJECT_SOT.md",
+   "lines": "1263-1313",
+   "status": "FORMAL_SOT",
+   "chapter": [
+    "07"
+   ],
+   "evidence": "P2/P3/P4 职责与模式生命周期 candidate→requested→interlock→actual（历史资产冻结）",
+   "role": "sot_section",
+   "business_date": "2026-09-29",
+   "path_verified_in_tree": true
+  },
+  {
+   "key": "E23",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "8599e98df93e46f93d3b011c55c88479a13b1314",
+   "path": "MASTER_PROJECT_SOT.md",
+   "lines": "1607-1655",
+   "status": "FORMAL_SOT",
+   "chapter": [
+    "06"
+   ],
+   "evidence": "多源多模式分配为论文主控制问题；优先级 安全>任务/牵引/稳定>驾驶性>能耗",
+   "role": "sot_section",
+   "business_date": "2026-09-29",
+   "path_verified_in_tree": true
+  },
+  {
+   "key": "E24",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "8599e98df93e46f93d3b011c55c88479a13b1314",
+   "path": "integration/CURRENT_MAIN_BASELINE.json",
+   "lines": "1-38",
+   "status": "FORMAL_MAIN_BASELINE",
+   "chapter": [
+    "01",
+    "07"
+   ],
+   "evidence": "R14_A41_FRONT8AT_BOUNDED_ENGINEERING，functional 12/12、extended 9/10、H4 FAIL、scientific_acceptance=false；六 SLX SHA",
+   "role": "baseline_pointer",
+   "business_date": "2026-11-03",
+   "path_verified_in_tree": true
+  },
+  {
+   "key": "E25",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "8599e98df93e46f93d3b011c55c88479a13b1314",
+   "path": "integration/r14_execution/dependencies/f1_front_powertrain_parameters.m",
+   "lines": "1-62",
+   "status": "FORMAL_MAIN_BASELINE",
+   "chapter": [
+    "01"
+   ],
+   "evidence": "F1 参数：Engine 120 kW/280 N·m/τ0.25；P2 70 kW/200 N·m/τ0.03；8AT 比 + 主减 3.23；换挡 0.35 s/0.65；HV 310 kW；前桥 1800 N·m（与候选同 blob f37a699e）",
+   "role": "parameter_source",
+   "business_date": "2026-11-03",
+   "path_verified_in_tree": true
+  },
+  {
+   "key": "E26",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "8599e98df93e46f93d3b011c55c88479a13b1314",
+   "path": "integration/r14_execution/front_v3/f1_front_powertrain_eval_v1.m",
+   "lines": "1-130",
+   "status": "FORMAL_MAIN_BASELINE",
+   "chapter": [
+    "01"
+   ],
+   "evidence": "F1 一步：smoothstep 速比过渡、k_s=1-0.35sin²(πp)、A40 不除 k_s、源一阶动态、P2 电功率（与候选同 blob b07dd445）",
+   "role": "code",
+   "business_date": "2026-11-03",
+   "path_verified_in_tree": true
+  },
+  {
+   "key": "E30",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "9d509a9aeb4413a70df6168d5012a4cee5952e30",
+   "path": "integration/mcqp_m1/control/p0_unified_step.m",
+   "lines": "1-494",
+   "status": "ENGINEERING_CANDIDATE_NO_PR",
+   "chapter": [
+    "01",
+    "06",
+    "07"
+   ],
+   "evidence": "统一一步：可用性门 L34-41、Recovery L81-108、准入 L119-138、能力 L144-185、截断 L200、功率 L221-225、TV 夹紧 L227-235、modeStep L299/L444-475、电机解码 L336-347",
+   "role": "code",
+   "business_date": "2026-11-24",
+   "path_verified_in_tree": true
+  },
+  {
+   "key": "E31",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "9d509a9aeb4413a70df6168d5012a4cee5952e30",
+   "path": "integration/mcqp_m1/control/mcqp_a41_native_step.m",
+   "lines": "1-738",
+   "status": "ENGINEERING_CANDIDATE_NO_PR",
+   "chapter": [
+    "06",
+    "07"
+   ],
+   "evidence": "MCQP-C 宿主：10 ms QP/100 ms 评分；能力释放律 L97-105；权重 L142；评分 L144-300；QP L327-377；modeMap L435-458；cost L505-508",
+   "role": "code",
+   "business_date": "2026-11-24",
+   "path_verified_in_tree": true
+  },
+  {
+   "key": "E32",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "9d509a9aeb4413a70df6168d5012a4cee5952e30",
+   "path": "integration/mcqp_m1/control/mcqp_host_qp.m",
+   "lines": "1-88",
+   "status": "ENGINEERING_CANDIDATE_NO_PR",
+   "chapter": [
+    "06"
+   ],
+   "evidence": "NET 坐标宿主 QP；软土 Q=(T−Jα)/r，F_net=Q−Rc；可选 TMRW 转矩带（默认关）",
+   "role": "code",
+   "business_date": "2026-11-18",
+   "path_verified_in_tree": true
+  },
+  {
+   "key": "E33",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "9d509a9aeb4413a70df6168d5012a4cee5952e30",
+   "path": "research/terrain_adaptive_allocator/claude_v1/src/mcqp_build.m",
+   "lines": "1-58",
+   "status": "ENGINEERING_CANDIDATE_NO_PR",
+   "chapter": [
+    "06"
+   ],
+   "evidence": "MCQP 原型 QP：目标、G 映射、箱约束、TV 速率、非负、功率、2D 切片（源自 Draft PR #25 原型，被候选调用）",
+   "role": "code",
+   "business_date": "2026-11-03",
+   "path_verified_in_tree": true
+  },
+  {
+   "key": "E34",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "9d509a9aeb4413a70df6168d5012a4cee5952e30",
+   "path": "research/terrain_adaptive_allocator/claude_v1/src/mcqp_weights.m",
+   "lines": "1-30",
+   "status": "ENGINEERING_CANDIDATE_NO_PR",
+   "chapter": [
+    "06"
+   ],
+   "evidence": "固定/自适应权重律",
+   "role": "code",
+   "business_date": "2026-11-03",
+   "path_verified_in_tree": true
+  },
+  {
+   "key": "E35",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "9d509a9aeb4413a70df6168d5012a4cee5952e30",
+   "path": "research/terrain_adaptive_allocator/claude_v1/src/mcqp_params.m",
+   "lines": "1-69",
+   "status": "ENGINEERING_CANDIDATE_NO_PR",
+   "chapter": [
+    "06",
+    "07"
+   ],
+   "evidence": "原型参数：Fn/Mn/Tn=1000/200/100、wF/wM/wU/wD=1/1/0.05/0.02、switch_cost 0.05/hyst 0.02、release 4000 N/s；旧车辆字段 1921 kg/1.636 m",
+   "role": "parameter_source",
+   "business_date": "2026-11-03",
+   "path_verified_in_tree": true
+  },
+  {
+   "key": "E36",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "9d509a9aeb4413a70df6168d5012a4cee5952e30",
+   "path": "integration/mcqp_a41/minimal_improvement/r2/mcqp_r2_solve.m",
+   "lines": "1-33",
+   "status": "ENGINEERING_CANDIDATE_NO_PR",
+   "chapter": [
+    "06"
+   ],
+   "evidence": "mpcActiveSetSolver 求解同一 SPD QP，失败回退 mcqp_solve；非 MPC 控制器",
+   "role": "code",
+   "business_date": "2026-11-04",
+   "path_verified_in_tree": true
+  },
+  {
+   "key": "E37",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "9d509a9aeb4413a70df6168d5012a4cee5952e30",
+   "path": "integration/v2d1_vehicle/d1_vehicle_mode_map.m",
+   "lines": "1-29",
+   "status": "ENGINEERING_CANDIDATE_NO_PR",
+   "chapter": [
+    "01",
+    "06",
+    "07"
+   ],
+   "evidence": "D1 源端模式映射：TR_max、D1_rows、运动学/持续可行；LG 继续性转速预测",
+   "role": "code",
+   "business_date": "2026-11-16",
+   "path_verified_in_tree": true
+  },
+  {
+   "key": "E37",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "9d509a9aeb4413a70df6168d5012a4cee5952e30",
+   "path": "integration/v2d1_vehicle/d1_vehicle_qp_rows.m",
+   "lines": "1-7",
+   "status": "ENGINEERING_CANDIDATE_NO_PR",
+   "chapter": [
+    "06"
+   ],
+   "evidence": "把 D1 源端/同步器/半轴/HV 行追加到 QP",
+   "role": "code",
+   "business_date": "2026-11-16",
+   "path_verified_in_tree": true
+  },
+  {
+   "key": "E37",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "9d509a9aeb4413a70df6168d5012a4cee5952e30",
+   "path": "integration/v2d1_vehicle/d1_vehicle_transition_profile.m",
+   "lines": "1-14",
+   "status": "ENGINEERING_CANDIDATE_NO_PR",
+   "chapter": [
+    "07"
+   ],
+   "evidence": "D1 事务时长保守上界，标签 NOT_MEASURED_DURATION",
+   "role": "code",
+   "business_date": "2026-11-16",
+   "path_verified_in_tree": true
+  },
+  {
+   "key": "E38",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "9d509a9aeb4413a70df6168d5012a4cee5952e30",
+   "path": "research/dctvds_v2_upgrade/d1_native_review_20261114/code/d1_parameter_bundle.m",
+   "lines": "1-56",
+   "status": "ENGINEERING_CANDIDATE_NO_PR",
+   "chapter": [
+    "01"
+   ],
+   "evidence": "D1 参数包：g=4、l=99/31、k_m=3.6、k_a=3.96、native_gains HG 4/LG 18.4/TC 4、Kd=15.84、保护 800/1150/1120、LGPositiveTmMax 121.79、请求策略",
+   "role": "parameter_source",
+   "business_date": "2026-11-16",
+   "path_verified_in_tree": true
+  },
+  {
+   "key": "E39",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "9d509a9aeb4413a70df6168d5012a4cee5952e30",
+   "path": "integration/mcqp_m1/m1_mode_route.m",
+   "lines": "1-12",
+   "status": "ENGINEERING_CANDIDATE_NO_PR",
+   "chapter": [
+    "07"
+   ],
+   "evidence": "机械可达图：经 HG 中转；CTRL 编码 LG0 HG1 TV2 TC3",
+   "role": "code",
+   "business_date": "2026-11-06",
+   "path_verified_in_tree": true
+  },
+  {
+   "key": "E39",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "9d509a9aeb4413a70df6168d5012a4cee5952e30",
+   "path": "integration/mcqp_m1/m1_transition_health.m",
+   "lines": "1-30",
+   "status": "ENGINEERING_CANDIDATE_NO_PR",
+   "chapter": [
+    "07"
+   ],
+   "evidence": "失败边双向屏蔽 5 s、二次失败锁死",
+   "role": "code",
+   "business_date": "2026-11-06",
+   "path_verified_in_tree": true
+  },
+  {
+   "key": "E40",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "9d509a9aeb4413a70df6168d5012a4cee5952e30",
+   "path": "integration/mcqp_m1/control/r14_issue21_transition_step.m",
+   "lines": "1-60",
+   "status": "ENGINEERING_CANDIDATE_NO_PR",
+   "chapter": [
+    "07"
+   ],
+   "evidence": "MSS 相位 0 HOLD…7 FAULT；返回 HG 分支；A38 RESTORE 修订",
+   "role": "code",
+   "business_date": "2026-11-06",
+   "path_verified_in_tree": true
+  },
+  {
+   "key": "E41",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "9d509a9aeb4413a70df6168d5012a4cee5952e30",
+   "path": "integration/mcqp_a41/mcqp_tv_motor_map.m",
+   "lines": "1-5",
+   "status": "ENGINEERING_CANDIDATE_NO_PR",
+   "chapter": [
+    "01"
+   ],
+   "evidence": "V1 TV：T_R=(80/35)T_m，ΔT=-3.2T_a",
+   "role": "code",
+   "business_date": "2026-11-03",
+   "path_verified_in_tree": true
+  },
+  {
+   "key": "E42",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "9d509a9aeb4413a70df6168d5012a4cee5952e30",
+   "path": "integration/mcqp_m1/m1_bind_suv.m",
+   "lines": "1-45",
+   "status": "ENGINEERING_CANDIDATE_NO_PR",
+   "chapter": [
+    "02"
+   ],
+   "evidence": "CarSim E-Class SUV 参数写入原生模型；K&C 不等价；轮胎兼容另项",
+   "role": "code",
+   "business_date": "2026-11-05",
+   "path_verified_in_tree": true
+  },
+  {
+   "key": "E42",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "9d509a9aeb4413a70df6168d5012a4cee5952e30",
+   "path": "integration/mcqp_m1/suv_source/01_parameter_set/target_vehicle_suv_v2_parameters.m",
+   "lines": "6-24",
+   "status": "ENGINEERING_CANDIDATE_NO_PR",
+   "chapter": [
+    "02"
+   ],
+   "evidence": "1919.2 kg、2.950 m、1.575 m、Izz 3572.85、265/75R16 R0 0.402、MF 系数来源 NONE",
+   "role": "parameter_source",
+   "business_date": "2026-11-05",
+   "path_verified_in_tree": true
+  },
+  {
+   "key": "E43",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "9d509a9aeb4413a70df6168d5012a4cee5952e30",
+   "path": "integration/mcqp_m1/m1_bind_split_mass.m",
+   "lines": "1-40",
+   "status": "ENGINEERING_CANDIDATE_NO_PR",
+   "chapter": [
+    "02"
+   ],
+   "evidence": "native08 = 6DOF + 后整体桥；后轮胎垂向积分器 + 独立桥体垂向；前 MacPherson 无独立载体",
+   "role": "code",
+   "business_date": "2026-11-07",
+   "path_verified_in_tree": true
+  },
+  {
+   "key": "E43",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "9d509a9aeb4413a70df6168d5012a4cee5952e30",
+   "path": "integration/mcqp_m1/m1_bind_split_dynamics.m",
+   "lines": "1-25",
+   "status": "ENGINEERING_CANDIDATE_NO_PR",
+   "chapter": [
+    "02"
+   ],
+   "evidence": "簧下垂向与桥侧倾状态在原块；横摆无独立簧下坐标",
+   "role": "code",
+   "business_date": "2026-11-08",
+   "path_verified_in_tree": true
+  },
+  {
+   "key": "E43",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "9d509a9aeb4413a70df6168d5012a4cee5952e30",
+   "path": "integration/mcqp_m1/m1_patch_model.m",
+   "lines": "1-22",
+   "status": "ENGINEERING_CANDIDATE_NO_PR",
+   "chapter": [
+    "02"
+   ],
+   "evidence": "模型补丁入口；M1_MASS_MODEL 可选拆分",
+   "role": "code",
+   "business_date": "2026-11-07",
+   "path_verified_in_tree": true
+  },
+  {
+   "key": "E44",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "9d509a9aeb4413a70df6168d5012a4cee5952e30",
+   "path": "integration/mass_closure/RESULT.md",
+   "lines": "1-20",
+   "status": "ENGINEERING_CANDIDATE_NO_PR",
+   "chapter": [
+    "02"
+   ],
+   "evidence": "329.2 kg 水平惯性重复计入；低频等效 2248.4 kg；候选拆分质量表",
+   "role": "result",
+   "business_date": "2026-11-07",
+   "path_verified_in_tree": true
+  },
+  {
+   "key": "E45",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "9d509a9aeb4413a70df6168d5012a4cee5952e30",
+   "path": "integration/mcqp_m1/control/p0_mf_domain.m",
+   "lines": "1-25",
+   "status": "ENGINEERING_CANDIDATE_NO_PR",
+   "chapter": [
+    "02",
+    "06"
+   ],
+   "evidence": "MF 能力切片：同一接触包 Fz/Fy 下的 Fx_max",
+   "role": "code",
+   "business_date": "2026-11-05",
+   "path_verified_in_tree": true
+  },
+  {
+   "key": "E45",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "9d509a9aeb4413a70df6168d5012a4cee5952e30",
+   "path": "integration/mcqp_m1/control/mcqp_wheel_torque_caps.m",
+   "lines": "1-13",
+   "status": "ENGINEERING_CANDIDATE_NO_PR",
+   "chapter": [
+    "06"
+   ],
+   "evidence": "能力→轮端转矩，仅接受 NET 基",
+   "role": "code",
+   "business_date": "2026-11-08",
+   "path_verified_in_tree": true
+  },
+  {
+   "key": "E45",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "9d509a9aeb4413a70df6168d5012a4cee5952e30",
+   "path": "integration/v2d1_vehicle/m1_mixed_controller_domain.m",
+   "lines": "1-20",
+   "status": "ENGINEERING_CANDIDATE_NO_PR",
+   "chapter": [
+    "02",
+    "06"
+   ],
+   "evidence": "混合路面逐轮已施加接触的能力；SC2D-TYC 仅 shadow",
+   "role": "code",
+   "business_date": "2026-11-24",
+   "path_verified_in_tree": true
+  },
+  {
+   "key": "E46",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "9d509a9aeb4413a70df6168d5012a4cee5952e30",
+   "path": "integration/v2d1_vehicle/README.md",
+   "lines": "1-60",
+   "status": "ENGINEERING_CANDIDATE_NO_PR",
+   "chapter": [
+    "02",
+    "06",
+    "07"
+   ],
+   "evidence": "V2-D1 整车集成说明；M1 九公里连续候选全段原生执行 HOLD",
+   "role": "doc",
+   "business_date": "2026-11-24",
+   "path_verified_in_tree": true
+  },
+  {
+   "key": "E46",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "9d509a9aeb4413a70df6168d5012a4cee5952e30",
+   "path": "integration/v2d1_vehicle/Run-V2D1.ps1",
+   "lines": "150-172",
+   "status": "ENGINEERING_CANDIDATE_NO_PR",
+   "chapter": [
+    "06"
+   ],
+   "evidence": "运行开关：MCQP_REVISION=R3.1、ACCELERATOR、TMRW 接触后端；未设置 M1_MASS_MODEL",
+   "role": "code",
+   "business_date": "2026-11-30",
+   "path_verified_in_tree": true
+  },
+  {
+   "key": "E47",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "9d509a9aeb4413a70df6168d5012a4cee5952e30",
+   "path": "integration/mcqp_m1/scenario/six_phase_short/mission.json",
+   "lines": "1-60",
+   "status": "ENGINEERING_CANDIDATE_NO_PR",
+   "chapter": [
+    "02",
+    "06"
+   ],
+   "evidence": "850 m 短路线：P1 0、P2 100、P3a 230、P3b 285、P4 340、P5 440、P6 510 m；加速 2、减速 2.5 m/s²",
+   "role": "scenario",
+   "business_date": "2026-11-24",
+   "path_verified_in_tree": true
+  },
+  {
+   "key": "E48",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "9d509a9aeb4413a70df6168d5012a4cee5952e30",
+   "path": "integration/mcqp_m1/control/r3_parameters.m",
+   "lines": "1-23",
+   "status": "ENGINEERING_CANDIDATE_NO_PR",
+   "chapter": [
+    "01",
+    "02",
+    "07"
+   ],
+   "evidence": "R3 候选开关；车轮 Iyy 0.74063；physToCtrl=[1 0 3 2]",
+   "role": "parameter_source",
+   "business_date": "2026-11-07",
+   "path_verified_in_tree": true
+  },
+  {
+   "key": "E48",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "9d509a9aeb4413a70df6168d5012a4cee5952e30",
+   "path": "integration/mcqp_m1/control/r31_parameters.m",
+   "lines": "1-33",
+   "status": "ENGINEERING_CANDIDATE_NO_PR",
+   "chapter": [
+    "06",
+    "07"
+   ],
+   "evidence": "R3.1 已交付预瞄、转向协调、横摆损失、恢复斜坡开关",
+   "role": "parameter_source",
+   "business_date": "2026-11-07",
+   "path_verified_in_tree": true
+  },
+  {
+   "key": "E50",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "1cfa530423fbe4c0c6253a535380362dce145d9f",
+   "path": "research/m1_joint850_20261201/REPORT.md",
+   "lines": "1-51",
+   "status": "ENGINEERING_CANDIDATE_NO_PR",
+   "chapter": [
+    "01",
+    "02",
+    "06",
+    "07"
+   ],
+   "evidence": "850 m 联合回归：三段原生 0–440–510–850 m；P2 19/19、P5 11/11、P6 14/14；接缝 5/5、9/9；P5 MAE 0.0238 m/s；TV 请求 9999 ms→接合 11299 ms",
+   "role": "execution_receipt",
+   "business_date": "2026-12-02",
+   "path_verified_in_tree": true
+  },
+  {
+   "key": "E50",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "1cfa530423fbe4c0c6253a535380362dce145d9f",
+   "path": "research/m1_joint850_20261201/README.md",
+   "lines": "1-9",
+   "status": "ENGINEERING_CANDIDATE_NO_PR",
+   "chapter": [
+    "02",
+    "06"
+   ],
+   "evidence": "850 m 联合回归目录说明：后两段由上游实测重建，整车状态/能量/角动量连续仍待验证；正式晋级与 9 km 原路验证待业主决策",
+   "role": "execution_receipt",
+   "business_date": "2026-12-02",
+   "path_verified_in_tree": true
+  },
+  {
+   "key": "E51",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "1cfa530423fbe4c0c6253a535380362dce145d9f",
+   "path": "research/m1_joint850_20261201/FINAL_RECEIPT.json",
+   "lines": "1-95",
+   "status": "ENGINEERING_CANDIDATE_NO_PR",
+   "chapter": [
+    "02",
+    "06"
+   ],
+   "evidence": "failed=[]；full_vehicle_continuity_proven=false；formal_promotion=false",
+   "role": "execution_receipt",
+   "business_date": "2026-12-02",
+   "path_verified_in_tree": true
+  },
+  {
+   "key": "E52",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "1cfa530423fbe4c0c6253a535380362dce145d9f",
+   "path": "research/m1_joint850_20261201/NATIVE_OPERATING_ACCEPTANCE.json",
+   "lines": "1-66",
+   "status": "ENGINEERING_CANDIDATE_NO_PR",
+   "chapter": [
+    "02"
+   ],
+   "evidence": "原运行器：A/B/C 各段 M1_ROUTE_ENDPOINT_NOT_REACHED/MISSION_CLOCK_INCOMPLETE；PHYSICS_PASS=false；MAIN_PROMOTION=NO",
+   "role": "execution_receipt",
+   "business_date": "2026-12-02",
+   "path_verified_in_tree": true
+  },
+  {
+   "key": "E53",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "1cfa530423fbe4c0c6253a535380362dce145d9f",
+   "path": "research/m1_joint850_20261201/FREEZE.json",
+   "lines": "1-62",
+   "status": "ENGINEERING_CANDIDATE_NO_PR",
+   "chapter": [
+    "06"
+   ],
+   "evidence": "冻结执行提交 9d509a9；scope=850 m engineering route only；驾驶员 135 ms 前馈+软土积分；compiled_source_changes=[]",
+   "role": "freeze_manifest",
+   "business_date": "2026-11-30",
+   "path_verified_in_tree": true
+  },
+  {
+   "key": "E53",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "1cfa530423fbe4c0c6253a535380362dce145d9f",
+   "path": "research/m1_joint850_20261201/METHOD.md",
+   "lines": "1-21",
+   "status": "ENGINEERING_CANDIDATE_NO_PR",
+   "chapter": [
+    "06"
+   ],
+   "evidence": "分段原生+实测接缝重建方法；不主张整车连续",
+   "role": "method",
+   "business_date": "2026-12-02",
+   "path_verified_in_tree": true
+  },
+  {
+   "key": "E60",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "8f8999fe26a012f8845771801fd2ef91b1009208",
+   "path": "integration/s3_rescue/evidence/vehicle_series/series_20261122_135147_101_A_D1TV_after_20261122_160610_974_B/S3_RESULTS.md",
+   "lines": "",
+   "status": "DRAFT_PR_CANDIDATE",
+   "chapter": [
+    "02",
+    "07"
+   ],
+   "evidence": "PR #77（OPEN/Draft）：S3 三组出辙；TV 九次未选/固定 B 未获 ACK；TV 差矩交付 0；经 PR 正文读取，文件未逐行复核",
+   "role": "pr_result",
+   "business_date": "2026-11-23",
+   "path_verified_in_tree": true
+  },
+  {
+   "key": "E61",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "a70196894904c0f9a717af0c2f69926237a32f33",
+   "path": "integration/claude_s1_physics/s1c2/README.md",
+   "lines": "",
+   "status": "DRAFT_PR_CANDIDATE",
+   "chapter": [
+    "07"
+   ],
+   "evidence": "PR #72（OPEN/Draft）：S1-C2 自主选 LG、ACK 2.332 s；5.955 s 倒退保护；经 PR 正文读取",
+   "role": "pr_result",
+   "business_date": "2026-11-20",
+   "path_verified_in_tree": true
+  },
+  {
+   "key": "E62",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "59bd4f3621ab5be1915dc12d2735c37c398d6de2",
+   "path": "research/recovery_20261123/closeout/README.md",
+   "lines": "",
+   "status": "DRAFT_PR_CANDIDATE_SUPERSEDED_BY_E01",
+   "chapter": [
+    "06",
+    "07"
+   ],
+   "evidence": "PR #79（OPEN/Draft）：Recovery 经 MCQP-C 分配；RA/RB 到终点、RC 中止；TV 交付 0；方法被 12-04 Owner 决策取代",
+   "role": "pr_result",
+   "business_date": "2026-11-24",
+   "path_verified_in_tree": true
+  },
+  {
+   "key": "E63",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "064faf3f0ef572d9a79ef4ef836e3d3de5592074",
+   "path": "",
+   "lines": "",
+   "status": "CLOSED_NOT_FORMAL",
+   "chapter": [],
+   "evidence": "PR #73 orca/prestudy-20261119-handoff 已关闭；工作区名 prestudy 不作正式版本",
+   "role": "closed_pr",
+   "business_date": "2026-11-19",
+   "path_verified_in_tree": null
+  },
+  {
+   "key": "E63",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "bb67f5ed89093fa2925d244212b1ebdbd74b58ee",
+   "path": "research/orca_stage2_20261120/c_energy/README.md",
+   "lines": "",
+   "status": "CLOSED_NOT_FORMAL",
+   "chapter": [],
+   "evidence": "PR #75（CLOSED）9 km 能量接口与 SOC 再平衡离线研究；不是 9 km 整车完成证据",
+   "role": "closed_pr",
+   "business_date": "2026-11-20",
+   "path_verified_in_tree": true
+  },
+  {
+   "key": "E64",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "aa1e5f12cf9d1346c08a2d8291856432df11fa0f",
+   "path": "models/final_14dof/evidence/MATURE_MODEL_PROVENANCE.md",
+   "lines": "11-20",
+   "status": "HISTORICAL",
+   "chapter": [
+    "02"
+   ],
+   "evidence": "历史 PassVeh14DOF：Vehicle Body 6DOF + 4×(垂向+转动)=14；vdynPassCar MF 非目标车标定",
+   "role": "historical_doc",
+   "business_date": "2026-09-13",
+   "path_verified_in_tree": true
+  },
+  {
+   "key": "E64",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "aa1e5f12cf9d1346c08a2d8291856432df11fa0f",
+   "path": "models/final_14dof/evidence/14DOF_COORDINATE_SIGN_CONTRACT.csv",
+   "lines": "1-22",
+   "status": "HISTORICAL",
+   "chapter": [
+    "01",
+    "02"
+   ],
+   "evidence": "项目/MathWorks 坐标与符号合同；T_FL=T_FR=T_F/2；ΔT=T_RR-T_RL",
+   "role": "historical_doc",
+   "business_date": "2026-09-13",
+   "path_verified_in_tree": true
+  },
+  {
+   "key": "E65",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "234dcb070789f6e13c09a89454859f21ca0fc9b6",
+   "path": "integration/mcqp_a41/minimal_improvement/R2_FINAL_RESULT.md",
+   "lines": "",
+   "status": "DRAFT_PR_CANDIDATE",
+   "chapter": [
+    "06"
+   ],
+   "evidence": "PR #26（CLOSED/Draft，SOT v23 登记的 R2 执行版本）；经 SOT 转引，未逐文件复核",
+   "role": "sot_cited",
+   "business_date": "2026-11-05",
+   "path_verified_in_tree": true
+  },
+  {
+   "key": "E66",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "8a8d6ce504abbe1faadc9494e2070d46beafdb92",
+   "path": "integration/mcqp_r31/RESULT.md",
+   "lines": "",
+   "status": "DRAFT_PR_CANDIDATE",
+   "chapter": [
+    "06"
+   ],
+   "evidence": "PR #31（CLOSED/Draft）R3.1 同 Plant 130 m A/B；经 SOT 转引",
+   "role": "sot_cited",
+   "business_date": "2026-11-08",
+   "path_verified_in_tree": true
+  },
+  {
+   "key": "E67",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "5be56650afbdde7a5e19863b9058d0c7489d5408",
+   "path": "research/dctvds_v2_upgrade/d1_native_review_20261114/claude_closeout/CLOSEOUT_FINAL_REPORT_20261116.md",
+   "lines": "",
+   "status": "DRAFT_PR_CANDIDATE",
+   "chapter": [
+    "01",
+    "07"
+   ],
+   "evidence": "PR #65（OPEN/Draft）V2-D1 收口报告；经 SOT 转引",
+   "role": "sot_cited",
+   "business_date": "2026-11-16",
+   "path_verified_in_tree": true
+  },
+  {
+   "key": "E68",
+   "repo": "yinghanyang44-yyh/master-thesis-dctvds",
+   "commit": "ea56671b279984b53ed877b6ed45ad58ca6512f1",
+   "path": "integration/paved_mechanical/owner_continuity/MAIN_REVIEW.md",
+   "lines": "",
+   "status": "DRAFT_PR_CANDIDATE",
+   "chapter": [
+    "07"
+   ],
+   "evidence": "PR #54（CLOSED/Draft）Owner 连续性口径只读复评；经 SOT 转引",
+   "role": "sot_cited",
+   "business_date": "2026-11-13",
+   "path_verified_in_tree": true
+  }
+ ]
+}
