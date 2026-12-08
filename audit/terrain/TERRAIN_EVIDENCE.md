@@ -58,4 +58,6 @@
 2. **横摆目标权重**：补充材料 Note S3 写“The yaw-objective weight remains one”，而实跑 `sroc_allocate.m:132-134` 与 `lossqp_setup.m` 执行 `yaw_cost_multiplier = 0.75 * mix^2`（随横摆误差在 $[0.0175, 0.035]\text{ rad/s}$ 间线性过渡，最大 0.75，从未取 1）。
 3. **12%–30% 滑移零空间偏置**：论文 §3.3 仍描述该偏置，但 `sroc_allocate.m:126` 在 `loss_on=true` 时将其覆写为 `preferred = st.T`（关闭偏置，仅留上一拍转矩连续性）。
 4. **AB-2 交付检查范围**：论文将其表述为全场通用技术合格门槛，但冻结评分脚本 `score_matrix.py:240` 仅对土壤 8 场调用 AB-2，铺装 3 场未执行 AB-2 检查。
-5. **未进入 commit `67ea7bc2` 树的 7 个外部函数**：`lossqp_terms.m`、`lossqp_r2_objective.m`、`lossqp_r2_budget.m`、`lossqp_response.m`、`lossqp_setup.m`、`builtin_workpoint.m`、`builtin_setup.m` 的字节不在 `67ea7bc2` 的 Git 对象树中；其 SHA-256 锁定于 `traction_window/INPUT_LOCK.json:238-242`，其核心公式与 J 场 16,001 拍数值已通过 PR #72 `LOSSQP_ADDENDUM.md` 间接核验，但纯依赖 `67ea7bc2` 仓库树本身无法直接运行独立重放。
+5. **PR #71 提交树外的 7 个外部函数补核结果（详见 [EXTERNAL_HELPERS_AUDIT.md](EXTERNAL_HELPERS_AUDIT.md)）**：
+   - **5/7 已在 GitHub 同源分支逐字节核验并安全收录**：`lossqp_terms.m`、`lossqp_r2_objective.m`、`lossqp_r2_budget.m`、`lossqp_response.m`、`lossqp_setup.m` 完整存在于同一仓库 `a9e30af88439c8ce22e5e69d566d6e9051135076`（`research/sc2d-tyc-lossqp-r2`，2026-11-25），5 项 SHA-256 与 `INPUT_LOCK.json` 及 PR #72 `LOSSQP_ADDENDUM.md` §1 逐字节一致，已作为本人原创控制源码收录于 `audit/terrain/helpers/lossqp_r2/`。
+   - **2/7（+1 伴随文件）仍为真实缺口**：PR #71 铺装实跑版 `builtin_setup.m`（`2ed5d4a2...`）、`builtin_workpoint.m`（`80b98c70...`）及 `paved_loss_response.m`（`a3da3a97...`）未入任何 GitHub 分支且当前机位直接关联目录不存在（GitHub PR #69 `91e0f278...` 仅含前代非 R2 参考版 `77478f0c...` / `42b48b5c...`，严禁混充）；故仍**不可宣称**可脱离工位独立重跑 MATLAB 闭环或铺装影子回放。

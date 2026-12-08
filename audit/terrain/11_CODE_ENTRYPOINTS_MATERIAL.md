@@ -64,16 +64,26 @@
 
 ---
 
-## 3. 未进入 PR #71 提交树的外部依赖缺口声明
+## 3. 7 个外部 MATLAB Helper 的补核结果与残留缺口声明
 
-依据 PR #72 `2d13334ef2571fd5d8a9643199af91c8ffeaa3ea` 的 `interface/REPORT.md` §13 与 `interface/LOSSQP_ADDENDUM.md` §1–§2、§6，以下 7 个 MATLAB 文件**不在 commit `67ea7bc22a5810970c6afb166565faa7cd5b4a3c` 的 Git 对象树内**，其 SHA-256 仅锁定于 `traction_window/INPUT_LOCK.json:238-242` 并在工位原件复核中被 PR #72 间接证实：
+> 详见专项核查报告 [EXTERNAL_HELPERS_AUDIT.md](EXTERNAL_HELPERS_AUDIT.md)。本节区分“在 GitHub 同源分支中已按 `INPUT_LOCK.json` 逐字节核验并安全收录的 5 个 LossQP 原件”与“仍未入树且本机直接关联目录缺失的 2 个铺装 R2 实跑文件（及伴随 1 个辅助文件）”。
 
-1. `lossqp_terms.m`（SHA-256 `5989344c90437527d753fb64a6beea08603810325b84041acb220ac5f0de4f8a`）
-2. `lossqp_r2_objective.m`（SHA-256 `4104c285e5a304b58e9c78d7c4e3b9f6f35a75c1d557f60a151b868ea5831806`）
-3. `lossqp_r2_budget.m`（SHA-256 `1ea0614cd7792c70b931df4dfcb1e0df34df36035e81864d060b459a6504d27b`）
-4. `lossqp_response.m`（SHA-256 `f2e1b231a8b8248f0a6cf00772cf484e1b1dbbf4e440c53b433c0f34198444c9`）
-5. `lossqp_setup.m`（SHA-256 `7e819da48ed5900d01c068db3b58b1995b5aea52cd1ce4db45c8c93976a5651d`）
-6. `builtin_workpoint.m`（铺装工作点默认入口）
-7. `builtin_setup.m`（铺装参数与半径 `0.353 m` 入口）
+### 3.1 已在 GitHub 源仓库逐字节核验并收录（5/7）
 
-**复现边界**：仅检出 `67ea7bc2` 可通过 `verify.py --recompute` 独立离线复算全部 33 组闭环分数与 23 组二进制通道；但若要脱离原始工位从零重新运行 MATLAB 控制器影子回放，则必须按上述锁定 SHA-256 补齐该 7 个只读函数文件。
+以下 5 个文件虽不在 PR #71 (`67ea7bc2`) 单一提交树内，但已完整归档于同一仓库 `yinghanyang44-yyh/offroad-2d-capability-lab` 的固定提交 `a9e30af88439c8ce22e5e69d566d6e9051135076`（分支 `research/sc2d-tyc-lossqp-r2`，2026-11-25，作者 `yinghanyang44-yyh`，并由 `traction_window/INPUT_LOCK.json:3` 显式登记为 `original_r2_commit`）。经逐字节比对，全部 5 项 SHA-256 与 `INPUT_LOCK.json` 及 PR #72 `LOSSQP_ADDENDUM.md` §1 完全一致，属本人原创控制源码且无厂商代码/个人路径，已收录至 `audit/terrain/helpers/lossqp_r2/`：
+
+1. [lossqp_terms.m](helpers/lossqp_r2/lossqp_terms.m)（2,139 B，SHA-256 `5989344c90437527d753fb64a6beea08603810325b84041acb220ac5f0de4f8a`；土壤与铺装同哈希）
+2. [lossqp_r2_objective.m](helpers/lossqp_r2/lossqp_r2_objective.m)（708 B，SHA-256 `4104c285e5a304b58e9c78d7c4e3b9f6f35a75c1d557f60a151b868ea5831806`；土壤与铺装同哈希）
+3. [lossqp_r2_budget.m](helpers/lossqp_r2/lossqp_r2_budget.m)（1,068 B，SHA-256 `1ea0614cd7792c70b931df4dfcb1e0df34df36035e81864d060b459a6504d27b`；土壤与铺装同哈希）
+4. [lossqp_response.m](helpers/lossqp_r2/lossqp_response.m)（1,974 B，SHA-256 `f2e1b231a8b8248f0a6cf00772cf484e1b1dbbf4e440c53b433c0f34198444c9`）
+5. [lossqp_setup.m](helpers/lossqp_r2/lossqp_setup.m)（933 B，SHA-256 `7e819da48ed5900d01c068db3b58b1995b5aea52cd1ce4db45c8c93976a5651d`）
+
+### 3.2 仍未取得实跑原件的铺装缺口（2/7 + 1 伴随文件）
+
+以下 PR #71 铺装实跑版文件在源仓库全部 GitHub 分支及当前机位直接关联路径均不存在，严格保留为缺口，**不以 PR #69 (`91e0f278...`) 的前代 WheelFix 非 R2 脚本冒充**：
+
+6. `builtin_setup.m`（PR #71 实跑铺装 R2 版锁定 SHA-256 `2ed5d4a2398f4b9b3167db1d46b30071e74f01fd70f56fc34bdef45348bce228`；PR #69 仅存前代 `77478f0c...`）
+7. `builtin_workpoint.m`（PR #71 实跑铺装 R2 `revision02` 版锁定 SHA-256 `80b98c70139390fc4ee024616df702ea22d5a522ab12e3fc158d50a708f7c6de`；PR #69 仅存前代两输出离线参考 `42b48b5c...`）
+7b. `paved_loss_response.m`（伴随被 `nn_paved_workpoint.m:186` 与铺装工作点调用，锁定 SHA-256 `a3da3a977a5dda85448e7b38b58f5cc88d2527f48d5b09e13e148be894b5e5f7`）
+
+**复现边界**：仅检出 `67ea7bc2` 可通过 `verify.py --recompute` 独立离线复算全部 33 组闭环分数与 23 组二进制通道；本次补齐 5 份 LossQP 原件仅闭合了 LossQP 数学与代码逻辑溯源，**不代表**脱离原始工位即可一键独立重跑 MATLAB 土壤或铺装影子回放（铺装仍缺上述 3 份文件与 `capability.mat`，土壤还需跨提交装配 setup 胶水）。
